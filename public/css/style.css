@@ -1,0 +1,20 @@
+
+body{
+    height: 100vh;
+    width: 100vh;
+    display: grid;
+    place-items: center;
+}
+
+h1{
+    color: red;
+    font-style: oblique;
+}
+ form{
+   
+   font-size: medium;
+   display: table-column; 
+   justify-content: center;
+   height: fit-content;
+   width: 20%;
+ }

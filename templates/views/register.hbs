@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+      {{>header}}
+</head>
+<body>
+    
+
+    <form method="post" action="/registration">
+        
+  <div class="form-group">
+    <label for="exampleInputFirstName">First Name</label>
+    <input type="text" class="form-control" placeholder="firstname" value=""  name="firstname" >
+    
+  </div>
+  <div class="form-group">
+    <label for="exampleInputLastNmae">Last Name</label>
+    <input type="text" class="form-control" placeholder="lastname" value="" name="lastname" >
+  </div>
+  <div class="form-group">
+   <div class="maxl">
+    <label class="radio inline">
+        <input type="radio", name="gender" value="male" checked>
+        <span>male</span>
+    </label>
+     <label class="radio inline">
+        <input type="radio", name="gender" value="female" checked>
+        <span>female</span>
+    </label>
+   </div>
+   <div class="form-group">
+    <label for="exampleInputAge">Age</label>
+    <input type="text" class="form-control"  placeholder="age" value="" name="age">
+    
+  </div>
+  <div class="form-group">
+    <label for="exampleInputEmail1">Email</label>
+    <input type="email" class="form-control" placeholder="youremail" value="" name="email" >
+  </div>
+  <div class="form-group">
+    <label for="exampleInputPhone">Phone</label>
+    <input type="" minlength="10" maxlength="10" class="form-control"   placeholder="yourcontact" value="" name="phone" >
+    
+  </div>
+  <div class="form-group">
+    <label for="exampleInputEmail1">Password</label>
+    <input type="password" class="form-control"  placeholder="password" value="" name="password">
+    
+  </div>
+  <div class="form-group">
+    <label for="exampleInputEmail1">RePassword</label>
+    <input type="password" class="form-control" placeholder="confirm password" value="" name="confirmpassword">
+    
+  </div>
+  <button type="submit" class="btn btn-primary">Register</button>
+</form>
+</body>
+</html>
