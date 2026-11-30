@@ -60,7 +60,7 @@ const userData = new mongoose.Schema({
 userData.methods.generateAuthToken = async function () {
     try{
         console.log(this._id)
-        const token1 = jwt.sign({_id:this._id}, "mynameisranafrmdurgapurburdwanwestbengal")
+        const token1 = jwt.sign({_id:this._id}, process.env.JWT_SECRET)
         this.tokens = this.tokens.concat({token : token1})
         console.log(token1);
         await this.save();
