@@ -4,6 +4,7 @@ const path = require('path')
              require("./db/conn");
 const Register = require("./models/register");
 const app = express();
+app.disable("x-powered-by");
 const hbs = require('hbs');
 const port = 3404;
 const bcrypt = require("bcryptjs");
