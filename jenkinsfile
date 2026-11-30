@@ -6,7 +6,7 @@ pipeline {
     }
 
     environment {
-        DOCKER_IMAGE = 'YOUR_DOCKERHUB_USERNAME/node-mongo-app'
+        DOCKER_IMAGE = 'mydevdocker2/node-mongo-app'
         DOCKER_TAG = 'latest'
     }
 
@@ -14,8 +14,9 @@ pipeline {
 
         stage('Checkout SCM') {
             steps {
+                Checkout scm
                 echo 'Code checked out from GitHub'
-		//git branch: 'main', url: 'https://github.com/codeintox/End-To-End-MERN-CICD'
+		
             }
         }
 
