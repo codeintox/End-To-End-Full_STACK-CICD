@@ -38,6 +38,7 @@ pipeline {
                             -Dsonar.projectName=node-mongo-app \
                             -Dsonar.sources=src \
                             -Dsonar.exclusions=node_modules/**,coverage/**
+                            -Dsonar.host.url=http://3.89.86.70:9000
                         """
                     }
                 }
