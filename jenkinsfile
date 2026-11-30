@@ -14,7 +14,7 @@ pipeline {
 
         stage('Checkout SCM') {
             steps {
-                Checkout scm
+                //git branch: 'main', url: 'https://github.com/codeintox/End-To-End-MERN-CICD.git'
                 echo 'Code checked out from GitHub'
 		
             }
