@@ -106,7 +106,7 @@ pipeline {
                         git config user.email "acharjeesomenath@gmail.com"
                         git config user.name "codeintox"
 
-                        sed -i "s/replaceImageTag/${BUILD_NUMBER}/g" deployment.yml
+                        sed -i "s|image: .*|image: mydevdocker2/node-mongo-app:${BUILD_NUMBER}|" deployment.yml
 
                         git add deployment.yml
 
