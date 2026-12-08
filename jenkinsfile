@@ -60,6 +60,7 @@ pipeline {
                             -Dsonar.test.inclusions=src/__tests__/**/*.test.js \
                             -Dsonar.exclusions=node_modules/**,coverage/**,src/__tests__/** \
                             -Dsonar.javascript.lcov.reportPaths=coverage/lcov.info
+			    -Dsonar.sourceEncoding=UTF-8
                         """
                     }
                 }
