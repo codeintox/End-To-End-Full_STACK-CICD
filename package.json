@@ -10,6 +10,18 @@
     "test": "jest",
     "test:coverage": "jest --coverage"
   },
+  "jest": {
+  "collectCoverage": true,
+  "collectCoverageFrom": [
+    "src/**/*.js",
+    "!src/__tests__/**"
+  ],
+  "coverageDirectory": "coverage",
+  "coverageReporters": [
+    "text",
+    "lcov"
+  ]
+ },
   "keywords": [],
   "author": "",
   "license": "ISC",
