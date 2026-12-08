@@ -1,92 +1,85 @@
-const mongoose = require("mongoose")
-const bcrypt = require("bcryptjs")
-const jwt = require("jsonwebtoken")
+
+const mongoose = require("mongoose");
+const bcrypt = require("bcryptjs");
+const jwt = require("jsonwebtoken");
 
 const userData = new mongoose.Schema({
-    firstname : {
-        type : String,
-        require : true
-    },
-    
-    lastname :{
-        type : String,
-        require : true
+    firstname: {
+        type: String,
+        required: true
     },
 
-    gender :{
-        type : String,
-        require : true
+    lastname: {
+        type: String,
+        required: true
     },
 
-    age : {
-        type : Number,
-        require : true
+    gender: {
+        type: String,
+        required: true
     },
 
-    email:{
-        type : String,
-        require : true,
-        unique : true
+    age: {
+        type: Number,
+        required: true
     },
 
-    phone : {
-        type : Number,
-        require : true,
-        unique : true
+    email: {
+        type: String,
+        required: true,
+        unique: true
     },
 
-    password : {
-        type : String,
-        require : true
+    phone: {
+        type: Number,
+        required: true,
+        unique: true
     },
 
-    confirmpassword :
-    {
-        type : String,
-        require : true
+    password: {
+        type: String,
+        required: true
     },
 
-    tokens : [
+    tokens: [
         {
-            token : {
-                 type : String,
-                 require : true
+            token: {
+                type: String,
+                required: true
             }
         }
     ]
+});
 
-})
-//To generate web token using jwt
+// Generate JWT
 userData.methods.generateAuthToken = async function () {
-    try{
-        console.log(this._id)
-        const token1 = jwt.sign({_id:this._id}, process.env.JWT_SECRET)
-        this.tokens = this.tokens.concat({token : token1})
-        console.log(token1);
-        await this.save();
-        return token1;
-    }catch(e){
-        
-        res.send("the err is" + e)
-        console.log("the err is" + e)
+    const secret = process.env.JWT_SECRET;
+
+    if (!secret) {
+        throw new Error("JWT_SECRET is not configured");
     }
-          
-         
-}
 
+    const token = jwt.sign(
+        { _id: this._id },
+        secret,
+        { expiresIn: "24h" }
+    );
 
-//To hash the password
-userData.pre('save', async function(next) {
-    if(this.isModified("password")){
-        //const passMid = await bcrypt.hash(password, 10)
-        console.log(`The password is ${this.password}`)
-        this.password = await bcrypt.hash(this.password, 10)
-        console.log(`The password is ${this.password}`)
-        //this.confirmpassword = undefined;
-        this.confirmpassword = await bcrypt.hash(this.confirmpassword, 10)
-        }
-        next();
-})
-const Register = new mongoose.model("AthleteReg",userData);
-module.exports= Register;
+    this.tokens = this.tokens.concat({ token });
+
+    await this.save();
+
+    return token;
+};
+
+// Hash password before saving
+userData.pre("save", async function () {
+    if (this.isModified("password")) {
+        this.password = await bcrypt.hash(this.password, 10);
+    }
+});
+
+const Register = mongoose.model("AthleteReg", userData);
+
+module.exports = Register;
 

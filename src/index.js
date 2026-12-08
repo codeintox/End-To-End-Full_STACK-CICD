@@ -74,80 +74,101 @@ app.get("/registration", (req,res) => {
 
 //create data into database using POST
 
- app.post("/registration", async (req,res) => {
-     try{
-      const passwd = req.body.password
-      const cpasswd = req.body.confirmpassword
- 
-      if(passwd === cpasswd){
-       const athReg = new Register({
-          firstname : req.body.firstname,
-          lastname : req.body.lastname,
-          gender : req.body.gender,
-          age : req.body.age,
-          email : req.body.email,
-          phone : req.body.phone,
-          password : passwd,
-          confirmpassword : cpasswd
-       }) 
 
-       //for webToken generation
+app.post("/registration", async (req, res) => {
+    try {
+        const {
+            firstname,
+            lastname,
+            gender,
+            age,
+            email,
+            phone,
+            password,
+            confirmpassword
+        } = req.body;
 
-       console.log("This data is to be stored" + athReg);
+        if (password !== confirmpassword) {
+            return res.status(400).send("Passwords do not match");
+        }
 
-       const token = await athReg.generateAuthToken();
-       console.log("This token " + token)
+        const existingUser = await Register.findOne({ email });
 
-       res.cookie("jwt", token, {
-         expire:new Date(Date.now() +3000),
-         httpOnly: true
-       });
-      //  console.log(cookie);
+        if (existingUser) {
+            return res.status(409).send("Email already registered");
+        }
 
-        const registeredAth = await athReg.save();
-        res.status(201).render("index");
- 
-      }else{
-       res.send("passwd not matching")
-      }
- 
-      }catch(e){
-       res.status(400).send(e);
-       console.log("the error part is" + e)
-      }
-   })
+        const newUser = new Register({
+            firstname,
+            lastname,
+            gender,
+            age,
+            email,
+            phone,
+            password
+        });
+
+        await newUser.save();
+
+        const token = await newUser.generateAuthToken();
+
+        res.cookie("jwt", token, {
+            maxAge: 24 * 60 * 60 * 1000,
+            httpOnly: true,
+            sameSite: "lax",
+            secure: false
+        });
+
+        return res.status(201).render("index");
+
+    } catch (error) {
+        console.error("Registration error:", error.message);
+        return res.status(500).send("Registration failed");
+    }
+});
+
 
   //Login Form
-  
-   app.post("/login", async(req,res) =>{
-       try{
-          const passwd1 = req.body.password;
-          const email = req.body.email;
-          const mngMail = await Register.findOne({email})
-          const ismatch = await bcrypt.compare(passwd1,mngMail.password)
 
-          const token = await mngMail.generateAuthToken();
-          console.log("This login token " + token)
+app.post("/login", async (req, res) => {
+    try {
+        const { email, password } = req.body;
 
-          res.cookie("jwt", token, {
-            expire:new Date(Date.now() +60000),
-            httpOnly: true
-          });
+        const user = await Register.findOne({ email });
 
-          
+        if (!user) {
+            return res.status(401).send("Invalid credentials");
+        }
 
-          if(ismatch){
-             res.status(201).render("index");
+        const isMatch = await bcrypt.compare(
+            password,
+            user.password
+        );
 
-          }else{
-             res.send("Invalid Credential")
-          }
-       }catch(e){
-             res.status(400).send("Invalid Credential")
-       }
-   })
+        if (!isMatch) {
+            return res.status(401).send("Invalid credentials");
+        }
 
- //  const bcrypt = require('bcryptjs')
+        const token = await user.generateAuthToken();
+
+        res.cookie("jwt", token, {
+            maxAge: 24 * 60 * 60 * 1000,
+            httpOnly: true,
+            sameSite: "lax",
+            secure: false
+        });
+
+        return res.status(200).render("index");
+
+    } catch (error) {
+        console.error("Login error:", error.message);
+        return res.status(500).send("Login failed");
+    }
+});
+      
+
+
+//  const bcrypt = require('bcryptjs')
   // const securePassword = async (password) =>{
     //const passwdHash = await bcrypt.hash(password, 10)
 //    console.log(passwdHash)
