@@ -1,4 +1,4 @@
-
+```groovy
 pipeline {
     agent any
 
@@ -19,7 +19,6 @@ pipeline {
         stage('Checkout SCM') {
             steps {
                 checkout scm
-
                 echo 'Code checked out from GitHub'
             }
         }
@@ -30,6 +29,22 @@ pipeline {
             }
         }
 
+        // NEW STAGE: Jest Test and Coverage
+        stage('Test and Coverage') {
+            steps {
+                sh '''
+                    npm run test:coverage
+
+                    echo "Checking LCOV coverage report..."
+
+                    test -s coverage/lcov.info
+
+                    ls -lh coverage/lcov.info
+                '''
+            }
+        }
+
+        // UPDATED STAGE: SonarQube Analysis
         stage('SonarQube Analysis') {
             steps {
                 script {
@@ -41,7 +56,10 @@ pipeline {
                             -Dsonar.projectKey=node-mongo-app \
                             -Dsonar.projectName=node-mongo-app \
                             -Dsonar.sources=src \
-                            -Dsonar.exclusions=node_modules/**,coverage/**
+                            -Dsonar.tests=src/__tests__ \
+                            -Dsonar.test.inclusions=src/__tests__/**/*.test.js \
+                            -Dsonar.exclusions=node_modules/**,coverage/**,src/__tests__/** \
+                            -Dsonar.javascript.lcov.reportPaths=coverage/lcov.info
                         """
                     }
                 }
@@ -123,61 +141,62 @@ pipeline {
         }
     }
 
-   post {
-    always {
-        echo 'Pipeline execution completed.'
-    }
+    post {
+        always {
+            echo 'Pipeline execution completed.'
+        }
 
-    success {
-        emailext(
-            subject: "SUCCESS: ${env.JOB_NAME} #${env.BUILD_NUMBER}",
-            body: """
-            Hello Team,
+        success {
+            emailext(
+                subject: "SUCCESS: ${env.JOB_NAME} #${env.BUILD_NUMBER}",
+                body: """
+                Hello Team,
 
-            The Jenkins pipeline completed successfully.
+                The Jenkins pipeline completed successfully.
 
-            Project: ${env.JOB_NAME}
-            Build Number: ${env.BUILD_NUMBER}
-            Build Status: SUCCESS
+                Project: ${env.JOB_NAME}
+                Build Number: ${env.BUILD_NUMBER}
+                Build Status: SUCCESS
 
-            Check Console Output:
-            ${env.BUILD_URL}console
+                Check Console Output:
+                ${env.BUILD_URL}console
 
-            Regards,
-            Jenkins CI/CD
-            """,
-            to: 'acharjeesomenath@gmail.com'
-        )
-    }
+                Regards,
+                Jenkins CI/CD
+                """,
+                to: 'acharjeesomenath@gmail.com'
+            )
+        }
 
-    failure {
-        emailext(
-            subject: "FAILED: ${env.JOB_NAME} #${env.BUILD_NUMBER}",
-            body: """
-            Hello Team,
+        failure {
+            emailext(
+                subject: "FAILED: ${env.JOB_NAME} #${env.BUILD_NUMBER}",
+                body: """
+                Hello Team,
 
-            The Jenkins pipeline has FAILED.
+                The Jenkins pipeline has FAILED.
 
-            Project: ${env.JOB_NAME}
-            Build Number: ${env.BUILD_NUMBER}
-            Build Status: FAILURE
+                Project: ${env.JOB_NAME}
+                Build Number: ${env.BUILD_NUMBER}
+                Build Status: FAILURE
 
-            Please check the console output:
-            ${env.BUILD_URL}console
+                Please check the console output:
+                ${env.BUILD_URL}console
 
-            Regards,
-            Jenkins CI/CD
-            """,
-            to: 'acharjeesomenath@gmail.com'
-        )
-    }
+                Regards,
+                Jenkins CI/CD
+                """,
+                to: 'acharjeesomenath@gmail.com'
+            )
+        }
 
-    unstable {
-        emailext(
-            subject: "UNSTABLE: ${env.JOB_NAME} #${env.BUILD_NUMBER}",
-            body: "Build ${env.BUILD_NUMBER} is unstable. Check ${env.BUILD_URL}",
-            to: 'acharjeesomenath@gmail.com'
-        )
+        unstable {
+            emailext(
+                subject: "UNSTABLE: ${env.JOB_NAME} #${env.BUILD_NUMBER}",
+                body: "Build ${env.BUILD_NUMBER} is unstable. Check ${env.BUILD_URL}",
+                to: 'acharjeesomenath@gmail.com'
+            )
+        }
     }
 }
-}
+```
