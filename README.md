@@ -71,7 +71,7 @@ The following folders contain implementation evidence of the end-to-end DevOps p
 | SonarQube | [View Screenshots](prove/sonarqube/) |
 | Docker | [View Screenshots](prove/docker/) |
 | Kubernetes | [View Screenshots](prove/kubernetes/) |
-| MongoDB | [View Screenshots](prove/MongoDB/) |
+| MongoDB | [View Screenshots](prove/MongoDb/) |
 | ArgoCD GitOps | [View Screenshots](prove/ArgoCD/) |
 | AWS EC2 | [View Screenshots](prove/EC2_INSTANCE/) |
 | Monitoring | [View Screenshots](prove/Monitoring/) |
