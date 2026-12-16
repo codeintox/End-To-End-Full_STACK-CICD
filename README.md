@@ -7,6 +7,57 @@ Project Overview##
 
 Designed and implemented an end-to-end DevOps CI/CD pipeline for a full-stack web application using Node.js, Express.js, and MongoDB, with an HTML, CSS, and JavaScript frontend. The project automates application build, code quality analysis, containerization, deployment, and monitoring using modern DevOps and GitOps practices.
 
+Project Structure##
+ End-To-End-Full_STACK-CICD/
+├── kubernetes/
+|       └── argocd/
+|             └── argocd.yml
+├── prove/
+|      ├── Argocd/
+|      ├── EC2_INSTANCE/
+│      ├── Email_Notification/
+│      ├── MongoDb/
+│      ├── Monitoring/
+│      ├── app/
+│      ├── docker/
+│      ├── jenkins/
+|      ├── kubernetes/
+│      └── sonarqube/
+├── public/
+│      └── css/
+│        └── style.css
+├── src/
+│   ├── db/
+│   │   └── conn.js
+│   ├── models/
+│   │   └── register.js
+│   ├── middleware/
+|   |      └── auth.js
+│   ├── __tests__/
+│   │   └── app.test.js
+│   └── app.js
+|   └── index.js
+|
+├── templates/
+│   ├── views/
+|   |        ├── about.hbs
+|   |        ├── index.hbs
+|   |        ├── login.hbs
+|   |        ├── logout.hbs
+|   |        ├── register.hbs
+|   |        └── safe.hbs
+│   └── partials/
+|             ├──header.hbs
+|             └──navbar.hbs
+│
+├── .gitignore
+├── Dockerfile
+├── README.md 
+├── jenkinsfile
+├── package-lock.json
+├── package.json
+└── sonar-project.properties
+
 Technologies Used##
 - Cloud Infrastructure: AWS EC2
 - Source Code Management: Git, GitHub
