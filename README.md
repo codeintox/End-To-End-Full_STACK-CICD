@@ -1,10 +1,13 @@
 <img width="1536" height="1024" alt="End-to-End DevOps GitOps Architecture" src="https://github.com/user-attachments/assets/43470e35-f389-4182-a1e5-32376c57e581" />
 Project Description: End-to-End Full-Stack Application CI/CD with GitOps, Kubernetes & Observability on AWS
-Project Overview
+
+
+
+Project Overview##
 
 Designed and implemented an end-to-end DevOps CI/CD pipeline for a full-stack web application using Node.js, Express.js, and MongoDB, with an HTML, CSS, and JavaScript frontend. The project automates application build, code quality analysis, containerization, deployment, and monitoring using modern DevOps and GitOps practices.
 
-Technologies Used
+Technologies Used##
 - Cloud Infrastructure: AWS EC2
 - Source Code Management: Git, GitHub
 - CI/CD: Jenkins
@@ -16,7 +19,8 @@ Technologies Used
 - Database: MongoDB
 - Monitoring & Observability: Prometheus, Grafana
 - Notifications: Gmail
-Key Responsibilities & Implementation
+
+Key Responsibilities & Implementation##
 1. Configured GitHub repositories for application source code and Kubernetes deployment manifests.
 2. Developed an automated Jenkins CI/CD pipeline integrating GitHub, SonarQube, Docker, and Docker Hub.
 3. Integrated SonarQube for static code analysis and code quality checks.
@@ -26,7 +30,9 @@ Key Responsibilities & Implementation
 7. Deployed the full-stack application on Kubernetes (Minikube), managing frontend, backend, and MongoDB workloads.
 8. Configured Prometheus and Grafana for application infrastructure monitoring, metrics collection, and dashboard visualization.
 9. Utilized AWS EC2 as the Jenkins agent/compute infrastructure for pipeline execution.
-Project Workflow
+
+Project Workflow##
+
 Developer → GitHub
 
 Source code management
@@ -53,7 +59,7 @@ Metrics collection and visualization
 
 Gmail sends CI/CD pipeline notifications.
 
-Key Outcomes
+Key Outcomes##
 - Automated CI/CD workflow.
 - GitOps-driven Kubernetes deployment.
 - Containerized full-stack application.
@@ -61,7 +67,8 @@ Key Outcomes
 - Centralized monitoring and visualization.
 - Automated email notifications.
 
-- ## 📸 Project Evidence & Screenshots
+
+📸 Project Evidence & Screenshots##
 
 The following folders contain implementation evidence of the end-to-end DevOps project.
 
